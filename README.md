@@ -15,6 +15,7 @@ Eine kleine Windows-App für iRacing. Sie zeigt, wie viele fehlerfreie Runden du
 - **Saubere Serien:** listet alle Serien fehlerfreier Runden auf, mit Rundenzeiten, Schnitt und Bestzeit. Filtern kannst du nach Zeitraum, Auto, Strecke und Session.
 - **100-Runden-Challenge:** zählt deine Runden ohne Incident, auch über mehrere Sessions hinweg. Bei einem Incident erscheint eine kurze Meldung über dem Spiel, und der Zähler springt auf 0.
 - **Kurvenzähler:** zeigt, wie viele Runden dir auf einer Strecke noch bis 1000 Kurven ohne Incident fehlen.
+- **Rundenarchiv:** speichert deine Ergebnisse dauerhaft, auch wenn du alte Telemetriedateien löschst.
 - **Läuft im Systray:** neue Fahrten werden automatisch ausgewertet.
 
 ## Installation
@@ -31,7 +32,13 @@ Du brauchst Windows 10 oder 11 und iRacing. Administratorrechte sind nicht nöti
 
 Für die Liste der sauberen Serien muss iRacing deine Fahrten aufzeichnen. Ist das bei dir ausgeschaltet, fragt die App, ob sie es einschalten soll. Die Aufzeichnungen brauchen etwa 250 MB pro Fahrstunde, und iRacing löscht alte Dateien nicht von selbst.
 
-Löschst du Aufzeichnungen, verschwinden diese Runden auch aus der Liste.
+### Rundenarchiv
+
+Die App speichert die Ergebnisse jeder ausgewerteten Fahrt in `Dokumente\Saubere Runden\Rundenarchiv.json`. Aufzeichnungen, die schon ausgewertet sind, kannst du deshalb löschen, ohne Runden aus der Liste zu verlieren.
+
+- **Sichern:** Kopiere die Datei einfach an einen anderen Ort. Über „Rundenarchiv anzeigen“ im Menü findest du sie schnell.
+- **Neuer PC:** Lege die Datei dort vor dem ersten Start der App in denselben Ordner.
+- **Zweite Kopie:** Die App führt eine weitere Kopie in ihrem eigenen Ordner und stellt das Archiv daraus wieder her, falls es fehlt oder beschädigt ist.
 
 ## So wird gezählt
 
@@ -51,18 +58,19 @@ Sie erscheint nur, wenn iRacing im Fenstermodus läuft. Im exklusiven Vollbild u
 Die App sucht kurz nach dem Start und danach einmal täglich nach einer neuen Version. Installiert wird sie erst, wenn du zustimmst. Die Suche kannst du im Menü abschalten.
 
 **Wie werde ich die App wieder los?**
-Über die Windows-Einstellungen unter „Apps“. Deine iRacing-Aufzeichnungen bleiben erhalten. Hast du die Aufzeichnung über die App eingeschaltet, bleibt sie an. Ausschalten kannst du sie in `Dokumente\iRacing\app.ini` mit `irsdkAutoLogDisk=0`, während der Simulator geschlossen ist.
+Über die Windows-Einstellungen unter „Apps“. Deine iRacing-Aufzeichnungen und dein Rundenarchiv bleiben erhalten. Hast du die Aufzeichnung über die App eingeschaltet, bleibt sie an. Ausschalten kannst du sie in `Dokumente\iRacing\app.ini` mit `irsdkAutoLogDisk=0`, während der Simulator geschlossen ist.
 
 ## Datenschutz
 
-Die Auswertung läuft vollständig auf deinem PC. Es gibt kein Konto, keine Werbung und keine Nutzungsstatistik. Deine Fahrdaten werden nicht übertragen.
+Die Auswertung läuft vollständig auf deinem PC. Es gibt kein Konto, keine Werbung und keine Nutzungsstatistik. Die App überträgt deine Fahrdaten nicht. Falls du deine Dokumente mit einem Cloud-Dienst wie OneDrive synchronisierst, landet auch das Rundenarchiv dort.
 
 | Was | Wofür |
 |---|---|
 | Liest `Dokumente\iRacing\telemetry` | Auswertung deiner Fahrten. Die Aufzeichnungen werden nicht verändert. |
 | Liest die Live-Daten des iRacing-SDK | Zählen während der Fahrt |
 | Liest `Dokumente\iRacing\app.ini` | Prüfen, ob die Aufzeichnung an ist. Geändert wird die Datei nur mit deiner Zustimmung und nach einer Sicherung. |
-| Speichert in `%LOCALAPPDATA%\SaubereRunden` | Bericht, Zwischenergebnisse und Zählerstand. Die Deinstallation löscht sie. |
+| Speichert in `Dokumente\Saubere Runden` | Rundenarchiv mit Auto, Strecke, Datum und Rundenzeiten. Es bleibt nach der Deinstallation erhalten, du kannst den Ordner selbst löschen. |
+| Speichert in `%LOCALAPPDATA%\SaubereRunden` | Bericht, zweite Kopie des Archivs, Einstellungen und Zählerstand. Die Deinstallation entfernt sie. Live gezählte Fahrten ohne Aufzeichnung bleiben dort erhalten. |
 
 **Verbindung ins Internet:** Die App verbindet sich nur mit GitHub, um nach Updates zu suchen und sie auf Wunsch zu laden. Dabei erhält GitHub technisch bedingt deine IP-Adresse und den Namen der App. Mehr dazu steht in der [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
